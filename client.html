@@ -1,1 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b132b" />
+  <title>بوابة الدخول بالكود — للهواتف</title>
 
+  <link
+    id="dynamicManifest"
+    rel="manifest"
+    href="data:application/manifest+json,%7B%22name%22%3A%22%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D8%AF%D8%AE%D9%88%D9%84%20%D8%A8%D8%A7%D9%84%D9%83%D9%88%D8%AF%22%2C%22short_name%22%3A%22%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D9%83%D9%88%D8%AF%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b132b%22%2C%22theme_color%22%3A%22%230b132b%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22ar%22%7D"
+  />
+
+  <style>
+    :root {
+      --bg-1: #0b132b;
+      --bg-2: #1c2541;
+      --card: rgba(16, 24, 48, 0.92);
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent-1: #60a5fa;
+      --accent-2: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #1e3a5f 0%, var(--bg-1) 45%, #060a17 100%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 18px 14px 32px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .hero .kicker {
+      color: #7dd3fc;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: 1.65rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .badge {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .input-wrap {
+      margin-bottom: 14px;
+    }
+
+    input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent-1);
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      color: #071124;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      margin-top: 14px;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      min-height: 20px;
+      color: #f87171;
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #e2e8f0;
+    }
+
+    #dashboard {
+      display: none;
+    }
+
+    .dash-top {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .dash-top .kicker {
+      color: #7dd3fc;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .dash-top h2 {
+      font-size: 1.4rem;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .dash-top p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .session-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .session-bar span {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      word-break: break-word;
+    }
+
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .feature-desc {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .feature-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .status-pill.on {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+    }
+
+    .toggle-btn {
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(96, 165, 250, 0.18);
+      color: #f8fafc;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="loginView">
+      <div class="hero">
+        <div class="kicker">أقصى دقة. بدون أي تأخير.</div>
+        <h1>دخول سريع بالكود</h1>
+        <p>أدخل كود التفعيل للانتقال مباشرة إلى لوحة الميزات والإعدادات.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>بوابة العملاء</h2>
+            <p style="color: var(--muted); font-size: 0.84rem;">سجّل الدخول بمفتاح التفعيل</p>
+          </div>
+          <span class="badge">ONLINE</span>
+        </div>
+
+        <form id="codeForm">
+          <label for="codeInput">مفتاح التفعيل (License Key)</label>
+          <div class="input-wrap">
+            <input
+              id="codeInput"
+              type="text"
+              placeholder="مثال: AC57C938BC98"
+              autocomplete="off"
+              autocapitalize="characters"
+              required
+            />
+          </div>
+          <button class="btn" type="submit">تسجيل الدخول</button>
+          <div id="errorMsg" class="msg"></div>
+        </form>
+
+        <div class="hint">
+          أدخل كود التفعيل الصادر من لوحة الإدارة.
+        </div>
+      </div>
+    </div>
+
+    <div id="dashboard">
+      <div class="dash-top">
+        <div class="kicker">البنية الأساسية</div>
+        <h2>مصمم للثبات والتحكم الكامل</h2>
+        <p>أداء خفيف في الخلفية باستهلاك شبه معدوم للمعالج وتفعيل فوري (عرض تجريبي).</p>
+      </div>
+
+      <div class="session-bar">
+        <span id="activeCodeText"></span>
+        <span class="badge">مفعّل</span>
+      </div>
+
+      <div class="features-list" id="featuresList"></div>
+
+      <button id="logoutBtn" class="btn btn-secondary" type="button">تسجيل الخروج</button>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://ecnmybkoztowofuispg.supabase.co";
+    const SUPABASE_ANON_KEY = "AC57C938BC98";
+    const STORAGE_KEY = "mobile_active_access_code";
+
+    const MOBILE_FEATURES = [
+      {
+        id: "mouse-lab",
+        tag: "",
+        title: "مختبر الماوس والحساسية بالذكاء الاصطناعي",
+        desc: "ضبط محاور X/Y بالذكاء الاصطناعي، وتوازن DPI مع مؤشر ويندوز، ومنحنيات إدخال خام 1:1 لدقة فائقة وسلاسة كاملة.",
+        enabled: true
+      },
+      {
+        id: "timer-1ms",
+        tag: "",
+        title: "محسّن النظام والرام 1ms",
+        desc: "تثبيت سلاسة الإطارات عبر ضبط مؤقت ويندوز عالي الدقة، وتخفيف الخدمات الخلفية، وتنظيف الذاكرة الاحتياطية.",
+        enabled: false
+      },
+      {
+        id: "usb-hz",
+        tag: "",
+        title: "فحص معدل استجابة USB",
+        desc: "قياس مباشر لمعدل الـ Hz وتحليل التذبذب الدقيق للتحقق من ثبات الماوس ومنافذ USB من 1000Hz حتى 8000Hz.",
+        enabled: false
+      },
+      {
+        id: "cloud-sync",
+        tag: "",
+        title: "مزامنة الإعدادات سحابياً",
+        desc: "احفظ واستعد وبدّل بين إعدادات الحساسية وتحسين النظام في أي وقت عبر حسابك المشفّر.",
+        enabled: false
+      },
+      {
+        id: "pure-ai",
+        tag: "آمن ونظيف 100% • نظام حساسية بالذكاء الاصطناعي",
+        title: "حساسية ذكاء اصطناعي نقية — بدون أي تعديل على اللعبة",
+        desc: "حزمة لتحسين الحساسية والأداء فقط، وليس تعديلاً خارجياً أبداً، لمنح تحكماً أنعم وثباتاً أعلى.",
+        enabled: false
+      }
+    ];
+
+    const loginView = document.getElementById("loginView");
+    const dashboard = document.getElementById("dashboard");
+    const codeForm = document.getElementById("codeForm");
+    const codeInput = document.getElementById("codeInput");
+    const errorMsg = document.getElementById("errorMsg");
+    const activeCodeText = document.getElementById("activeCodeText");
+    const featuresList = document.getElementById("featuresList");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    async function verifyCodeWithSupabase(code) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/verify_license`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+        },
+        body: JSON.stringify({ p_code: code })
+      });
+
+      if (!res.ok) {
+        throw new Error("تعذر الاتصال بقاعدة البيانات");
+      }
+      return await res.json();
+    }
+
+    function renderFeatures() {
+      featuresList.innerHTML = "";
+      MOBILE_FEATURES.forEach((feat) => {
+        const card = document.createElement("div");
+        card.className = "feature-card";
+
+        card.innerHTML = `
+          ${feat.tag ? `<div class="feature-tag">${feat.tag}</div>` : ""}
+          <div class="feature-title">${feat.title}</div>
+          <p class="feature-desc">${feat.desc}</p>
+          <div class="feature-foot">
+            <span class="status-pill ${feat.enabled ? "on" : ""}">
+              ${feat.enabled ? "مفعّل (عرض)" : "متوقف"}
+            </span>
+            <button class="toggle-btn" type="button" data-id="${feat.id}">
+              ${feat.enabled ? "إيقاف" : "تفعيل"}
+            </button>
+          </div>
+        `;
+
+        card.querySelector(".toggle-btn").addEventListener("click", () => {
+          feat.enabled = !feat.enabled;
+          renderFeatures();
+        });
+
+        featuresList.appendChild(card);
+      });
+    }
+
+    function showDashboard(sessionData) {
+      const label = typeof sessionData === "string"
+        ? sessionData
+        : `${sessionData.code} (${sessionData.plan || "مفعّل"})`;
+      activeCodeText.textContent = "الكود: " + label;
+      renderFeatures();
+      loginView.style.display = "none";
+      dashboard.style.display = "block";
+    }
+
+    function showLogin() {
+      sessionStorage.removeItem(STORAGE_KEY);
+      codeInput.value = "";
+      errorMsg.textContent = "";
+      dashboard.style.display = "none";
+      loginView.style.display = "block";
+    }
+
+    codeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const entered = codeInput.value.trim().toUpperCase();
+      errorMsg.textContent = "جاري التحقق...";
+
+      try {
+        const result = await verifyCodeWithSupabase(entered);
+        if (result && result.valid) {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(result));
+          errorMsg.textContent = "";
+          showDashboard(result);
+        } else {
+          errorMsg.textContent = (result && result.reason) || "الكود غير صحيح.";
+        }
+      } catch (err) {
+        errorMsg.textContent = "حدث خطأ أثناء التحقق من الكود.";
+      }
+    });
+
+    logoutBtn.addEventListener("click", showLogin);
+
+    const saved = sessionStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.valid) {
+          showDashboard(parsed);
+        }
+      } catch (_) {}
+    }
+  </script>
+</body>
+</html>
