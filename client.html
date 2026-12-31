@@ -347,7 +347,7 @@
 
   <script>
     const SUPABASE_URL = "https://ecnmybkozttowofuispg.supabase.co";
-    const SUPABASE_ANON_KEY = "Sb_publishable_wGyhTBeTyxnjb0wOQ1QA6Q_gUKE-kw-";
+    const SUPABASE_ANON_KEY = "https://ecnmybkozttowofuispg.supabase.co-";
     const STORAGE_KEY = "mobile_active_access_code";
 
     const MOBILE_FEATURES = [
@@ -475,8 +475,7 @@
         } else {
           errorMsg.textContent = (result && result.reason) || "الكود غير صحيح.";
         }
-      } errorMsg.textContent = "خطأ: " + (err && err.message ? err.message : String(err));
-      
+      } errorMsg.textContent = "خطأ: " + (err && err.message ? err.message : String(err))
         errorMsg.textContent = "حدث خطأ أثناء التحقق من الكود.";
       }
     });
