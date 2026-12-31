@@ -475,7 +475,8 @@
         } else {
           errorMsg.textContent = (result && result.reason) || "الكود غير صحيح.";
         }
-      } catch (err) {
+      } errorMsg.textContent = "خطأ: " + (err && err.message ? err.message : String(err));
+      
         errorMsg.textContent = "حدث خطأ أثناء التحقق من الكود.";
       }
     });
